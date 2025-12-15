@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Prepare dependency-check output directory
         run: mkdir -p reports/dependency-check
@@ -63,8 +65,8 @@ jobs:
       - name: Install Android build tools
         run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+      - name: Build release APK
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
 
       # Source-level mobile security scan
       - name: Mobile security scan (mobsfscan)
@@ -79,7 +81,7 @@ jobs:
         uses: aquasecurity/trivy-action@0.26.0
         with:
           scan-type: fs
-          scan-ref: app/build/outputs/apk/debug/app-debug.apk
+          scan-ref: app/build/outputs/apk/release/app-release.apk
           format: sarif
           output: reports/trivy-apk/trivy-apk.sarif
 
@@ -95,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: operit-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
 
       - name: Prepare release metadata
         id: release_meta
@@ -120,7 +122,7 @@ jobs:
         with:
           tag_name: ${{ steps.release_meta.outputs.tag }}
           name: ${{ steps.release_meta.outputs.name }}
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/release/app-release.apk
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
