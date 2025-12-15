@@ -87,7 +87,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install --upgrade mobsfscan
           mkdir -p reports/mobsfscan
-          mobsfscan --no-cache --json -o reports/mobsfscan/mobsfscan.json app/src
+          mobsfscan --json -o reports/mobsfscan/mobsfscan.json app/src
           mobsfscan --sarif -o reports/mobsfscan/mobsfscan.sarif app/src
 
       - name: Prepare Trivy output directory
