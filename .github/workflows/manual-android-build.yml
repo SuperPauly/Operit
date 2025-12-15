@@ -90,6 +90,9 @@ jobs:
           mobsfscan --no-cache --json -o reports/mobsfscan/mobsfscan.json app/src
           mobsfscan --sarif -o reports/mobsfscan/mobsfscan.sarif app/src
 
+      - name: Prepare Trivy output directory
+        run: mkdir -p reports/trivy-apk
+
       - name: APK vulnerability scan (Trivy filesystem scan of APK)
         uses: aquasecurity/trivy-action@0.26.0
         with:
